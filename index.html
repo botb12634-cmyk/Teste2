@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Bet - Jogos</title>
+  
+  <!-- Fonts e Ícones -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="style1.css" />
+  
+  <style>
+    /* Adições Profissionais de Cassino - Fundo e Partículas */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      z-index: -2;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23ffd700" opacity="0.6"><animate attributeName="opacity" values="0.6;1;0.6" dur="3s" repeatCount="indefinite"/></circle><circle cx="20" cy="80" r="1.5" fill="%23ff6b6b" opacity="0.5"><animate attributeName="opacity" values="0.5;0.9;0.5" dur="4s" repeatCount="indefinite"/></circle><circle cx="80" cy="30" r="2" fill="%2366ff99" opacity="0.4"><animate attributeName="opacity" values="0.4;0.8;0.4" dur="5s" repeatCount="indefinite"/></circle></svg>') repeat;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.3;
+      animation: float 20s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(100px, 100px); }
+    }
+
+    /* Brilho no Logo */
+    .brand-name {
+      position: relative;
+      color: #ffd700 !important;
+      text-shadow: 0 0 10px #ffd700, 0 0 20px #ff6b00;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffd700, 0 0 20px #ff6b00; }
+      to { text-shadow: 0 0 20px #ffd700, 0 0 40px #ff6b00, 0 0 60px #ff4500; }
+    }
+
+    /* Badge AO VIVO nos jogos */
+    .live-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(45deg, #ff0000, #ff4444);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      animation: pulse 1.5s infinite;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(255,0,0,0.8);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Efeito dourado nos botões importantes */
+    .affiliate-btn, .confirm-btn {
+      background: linear-gradient(45deg, #ffd700, #ffaa00);
+      color: #000 !important;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(255,215,0,0.4);
+      transition: all 0.3s;
+    }
+
+    .affiliate-btn:hover, .confirm-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,215,0,0.6);
+    }
+
+    /* Moedas girando no saldo */
+    .balance i {
+      animation: spin 4s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Overlay para menu lateral -->
+  <div class="menu-overlay" id="menu-overlay"></div>
+
+  <!-- Banner Promocional Elegante (Novo - Profissional) -->
+  <div style="background: linear-gradient(90deg, #ff6b00, #ff8c00); color: white; text-align: center; padding: 10px; font-weight: 600; font-size: 14px; box-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+    <i class="fas fa-gift"></i> BÓNUS DE BOAS-VINDAS: Deposite 500 MZN e ganhe +100% até 1.000 MZN! <i class="fas fa-gift"></i>
+  </div>
+
+  <!-- Barra Superior -->
+  <div class="top-bar">
+    <div class="brand-name"><i class="fas fa-dice"></i> Master Bet</div>
+    <div class="balance" id="balance-trigger">
+      <i class="fas fa-wallet"></i> <span>2,000.00</span> MZN
+    </div>
+    <div class="menu-toggle" id="menu-toggle">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+  </div>
+
+  <!-- Barra Rolável -->
+  <div class="scrollable-bar">
+    <ul>
+      <li><a href="aviator.html"><i class="fas fa-plane"></i> Aviator</a></li>
+      <li><a href="crash2.html"><i class="fas fa-bomb"></i> Crash2</a></li>
+      <li><a href="forex.html"><i class="fas fa-trophy"></i> Ganha Rápido</a></li>
+      <li><a href="double.html"><i class="fas fa-arrow-up"></i> Double</a></li>
+    </ul>
+  </div>
+
+  <!-- Grid de Jogos -->
+  <div class="games-container">
+    <div class="game-row">
+      <div class="game-tab" style="position: relative;">
+        <span class="live-badge">AO VIVO</span>
+        <a href="aviator.html"><img src="aviator.png" alt="Aviator" loading="lazy"></a>
+      </div>
+      <div class="game-tab" style="position: relative;">
+        <span class="live-badge">AO VIVO</span>
+        <a href="crash2.html"><img src="crash2.jpg" alt="Crash2" loading="lazy"></a>
+      </div>
+    </div>
+    <div class="game-row">
+      <div class="game-tab" style="position: relative;">
+        <a href="forex.html">
+          <div class="forex-chart">
+            <div class="chart-header">EUR/USD</div>
+            <div class="chart-body">
+              <div class="candles">
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle red"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle red"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+                <div class="candle red"><div class="body"></div></div>
+                <div class="candle green"><div class="body"></div></div>
+              </div>
+              <div class="profit-badge">+127%</div>
+            </div>
+          </div>
+        </a>
+      </div>
+      <div class="game-tab"><a href="double.html"><img src="double.jpg" alt="Double" loading="lazy"></a></div>
+    </div>
+    <div class="game-row">
+      <div class="game-tab"><a href="Mines.html"><img src="mines.jpg" alt="Mines" loading="lazy"></a></div>
+      <div class="game-tab" style="position: relative;">
+        <span class="live-badge">RODA AGORA</span>
+        <a href="roleta.html"><img src="roleta.jpg" alt="Roleta" loading="lazy"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Termos -->
+  <div class="terms-container">
+    <p>Ao continuar, você concorda com:</p>
+    <div class="terms-links">
+      <a href="termos.html"><i class="fas fa-file-contract"></i> Termos de Uso</a>
+      <a href="politica.html"><i class="fas fa-shield-alt"></i> Política de Privacidade</a>
+      <a href="cookies.html"><i class="fas fa-cookie-bite"></i> Política de Cookies</a>
+    </div>
+  </div>
+
+  <!-- Seção de Afiliados -->
+  <div class="affiliate-section">
+    <h2 class="affiliate-title">Ganhe com Master Bet</h2>
+    <p class="affiliate-subtitle">
+      Convide amigos e ganhe até <strong>50%</strong> de comissão sobre os lucros deles. 
+      Programa de afiliados com pagamentos semanais e painel em tempo real.
+    </p>
+    <a href="afiliado.html" class="affiliate-btn">
+      <i class="fas fa-users"></i> Tornar-se Afiliado
+    </a>
+    <div class="affiliate-stats">
+      <div class="stat-item">
+        <div class="stat-value">+1,500</div>
+        <div class="stat-label">Afiliados Ativos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">MZN 2.8M</div>
+        <div class="stat-label">Pagos em 2025</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">50%</div>
+        <div class="stat-label">Comissão Vitalícia</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Lateral -->
+  <div class="menu" id="menu">
+    <ul>
+      <li><a href="index.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+      <li><a href="cadastro.html"><i class="fas fa-user-plus"></i> Registre-se</a></li>
+      <li><a href="suporte.html"><i class="fas fa-headset"></i> Suporte</a></li>
+      <li><a href="controle.html"><i class="fas fa-question-circle"></i> Ajuda</a></li>
+      <li><a href="controle.html"><i class="fas fa-info-circle"></i> Sobre</a></li>
+    </ul>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-icon"><i class="fas fa-futbol"></i><span>Desporto</span></div>
+    <div class="bottom-bar-icon active"><i class="fas fa-user"></i><span>Usuário</span></div>
+    <div class="bottom-bar-icon"><i class="fas fa-history"></i><span>Histórico</span></div>
+  </div>
+
+  <!-- Modal de Depósito / Levantamento -->
+  <div class="wallet-modal" id="wallet-modal">
+    <div class="modal-content">
+      <span class="close-modal" id="close-modal">×</span>
+      <h2>Gestão de Saldo</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="deposit">Depósito</button>
+        <button class="tab-btn" data-tab="withdraw">Levantamento</button>
+      </div>
+      <div class="tab-content active" id="deposit">
+        <h3>Escolha o método de depósito</h3>
+        <div class="payment-options">
+          <div class="payment-card" data-method="mpesa">
+            <i class="fas fa-mobile-alt"></i>
+            <span>M-Pesa</span>
+          </div>
+          <div class="payment-card" data-method="emola">
+            <i class="fas fa-wallet"></i>
+            <span>e-Mola</span>
+          </div>
+        </div>
+        <div class="amount-input">
+          <label>Valor (MZN)</label>
+          <input type="number" placeholder="Ex: 500" min="50" />
+          <button class="confirm-btn">Confirmar Depósito</button>
+        </div>
+      </div>
+      <div class="tab-content" id="withdraw">
+        <h3>Escolha o método de levantamento</h3>
+        <div class="payment-options">
+          <div class="payment-card" data-method="mpesa">
+            <i class="fas fa-mobile-alt"></i>
+            <span>M-Pesa</span>
+          </div>
+          <div class="payment-card" data-method="emola">
+            <i class="fas fa-wallet"></i>
+            <span>e-Mola</span>
+          </div>
+        </div>
+        <div class="amount-input">
+          <label>Valor (MZN)</label>
+          <input type="number" placeholder="Ex: 300" min="100" />
+          <button class="confirm-btn">Confirmar Levantamento</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+  <!-- JavaScript externo -->
+  <script src="script1.js"></script>
+</body>
+</html>
